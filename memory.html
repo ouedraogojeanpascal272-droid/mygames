@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Memory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🧠 Jeu de Mémoire</h1>
+<div class="grid" id="grid"></div>
+
+<script>
+let emojis = ["🍎","🍌","🍇","🍉","🍓","🍍","🥝","🍒"];
+let cards = [...emojis, ...emojis];
+cards.sort(() => 0.5 - Math.random());
+
+let first = null;
+let lock = false;
+
+const grid = document.getElementById("grid");
+
+cards.forEach(emoji => {
+    let card = document.createElement("div");
+    card.className = "card";
+    card.dataset.emoji = emoji;
+    card.onclick = () => flip(card);
+    grid.appendChild(card);
+});
+
+function flip(card) {
+    if (lock || card.textContent) return;
+    card.textContent = card.dataset.emoji;
+
+    if (!first) {
+        first = card;
+    } else {
+        if (first.dataset.emoji === card.dataset.emoji) {
+            first = null;
+        } else {
+            lock = true;
+            setTimeout(() => {
+                first.textContent = "";
+                card.textContent = "";
+                first = null;
+                lock = false;
+            }, 800);
+        }
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Test de Réflexe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎯 Teste ton réflexe</h1>
+<button id="reflexBtn">Attends le vert...</button>
+<p id="result"></p>
+
+<script>
+let btn = document.getElementById("reflexBtn");
+let result = document.getElementById("result");
+let startTime;
+
+btn.onclick = () => {
+    btn.style.background = "red";
+    result.textContent = "Attends...";
+    setTimeout(() => {
+        btn.style.background = "green";
+        startTime = Date.now();
+        btn.onclick = stop;
+    }, Math.random()*3000 + 2000);
+};
+
+function stop(){
+    let time = Date.now() - startTime;
+    result.textContent = "Ton temps : " + time + " ms";
+    btn.onclick = () => location.reload();
+}
+</script>
+
+</body>
+</html>
